@@ -1,0 +1,22 @@
+[
+  { "customer_id": 1, "first_name": "Alice", "last_name": "Smith", "email": "alice@example.com" },
+  { "customer_id": 2, "first_name": "Bob", "last_name": "Johnson", "email": "bob@example.com" },
+  { "customer_id": 3, "first_name": "Charlie", "last_name": "Brown", "email": "charlie@example.com" },
+  { "customer_id": 4, "first_name": "David", "last_name": "Williams", "email": "david@example.com" },
+  { "customer_id": 5, "first_name": "Emma", "last_name": "Jones", "email": "emma@example.com" },
+  { "customer_id": 6, "first_name": "Frank", "last_name": "Garcia", "email": "frank@example.com" },
+  { "customer_id": 7, "first_name": "Grace", "last_name": "Martinez", "email": "grace@example.com" },
+  { "customer_id": 8, "first_name": "Hannah", "last_name": "Rodriguez", "email": "hannah@example.com" },
+  { "customer_id": 9, "first_name": "Ian", "last_name": "Lee", "email": "ian@example.com" },
+  { "customer_id": 10, "first_name": "Julia", "last_name": "Walker", "email": "julia@example.com" },
+  { "customer_id": 11, "first_name": "Kevin", "last_name": "Hall", "email": "kevin@example.com" },
+  { "customer_id": 12, "first_name": "Laura", "last_name": "Allen", "email": "laura@example.com" },
+  { "customer_id": 13, "first_name": "Michael", "last_name": "Young", "email": "michael@example.com" },
+  { "customer_id": 14, "first_name": "Nina", "last_name": "Hernandez", "email": "nina@example.com" },
+  { "customer_id": 15, "first_name": "Oliver", "last_name": "King", "email": "oliver@example.com" },
+  { "customer_id": 16, "first_name": "Paula", "last_name": "Wright", "email": "paula@example.com" },
+  { "customer_id": 17, "first_name": "Quentin", "last_name": "Lopez", "email": "quentin@example.com" },
+  { "customer_id": 18, "first_name": "Rachel", "last_name": "Hill", "email": "rachel@example.com" },
+  { "customer_id": 19, "first_name": "Samuel", "last_name": "Scott", "email": "samuel@example.com" },
+  { "customer_id": 20, "first_name": "Tina", "last_name": "Green", "email": "tina@example.com" }
+]

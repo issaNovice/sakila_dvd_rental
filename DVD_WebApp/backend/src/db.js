@@ -1,6 +1,7 @@
+// backend/src/db.js
 import mysql from 'mysql2/promise';
 
-const requiredEnv = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME'];
+const requiredEnv = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'PORT'];
 for (const key of requiredEnv) {
   if (!process.env[key]) {
     console.warn(`[env] Missing ${key}. Ensure it is set in .env`);

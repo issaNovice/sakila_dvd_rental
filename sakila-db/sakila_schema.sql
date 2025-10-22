@@ -1,33 +1,3 @@
--- Sakila Sample Database Schema
--- Version 1.5
-
--- Copyright (c) 2006, 2025, Oracle and/or its affiliates.
-
--- Redistribution and use in source and binary forms, with or without
--- modification, are permitted provided that the following conditions are
--- met:
-
--- * Redistributions of source code must retain the above copyright notice,
---   this list of conditions and the following disclaimer.
--- * Redistributions in binary form must reproduce the above copyright
---   notice, this list of conditions and the following disclaimer in the
---   documentation and/or other materials provided with the distribution.
--- * Neither the name of Oracle nor the names of its contributors may be used
---   to endorse or promote products derived from this software without
---   specific prior written permission.
-
--- THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
--- IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
--- THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
--- PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
--- CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
--- EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
--- PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
--- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
--- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
--- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
--- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 SET NAMES utf8mb4;
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
@@ -138,6 +108,7 @@ CREATE TABLE film (
   film_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
   title VARCHAR(128) NOT NULL,
   description TEXT DEFAULT NULL,
+  poster VARCHAR(255) DEFAULT NULL,  
   release_year YEAR DEFAULT NULL,
   language_id TINYINT UNSIGNED NOT NULL,
   original_language_id TINYINT UNSIGNED DEFAULT NULL,
@@ -348,13 +319,33 @@ CREATE TABLE store (
 -- View structure for view `customer_list`
 --
 
-CREATE VIEW customer_list
-AS
-SELECT cu.customer_id AS ID, CONCAT(cu.first_name, _utf8mb4' ', cu.last_name) AS name, a.address AS address, a.postal_code AS `zip code`,
-	a.phone AS phone, city.city AS city, country.country AS country, IF(cu.active, _utf8mb4'active',_utf8mb4'') AS notes, cu.store_id AS SID
-FROM customer AS cu JOIN address AS a ON cu.address_id = a.address_id JOIN city ON a.city_id = city.city_id
-	JOIN country ON city.country_id = country.country_id;
+CREATE TABLE users (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(100) NOT NULL,
+  last_name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('user', 'admin') DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
+
+
+CREATE VIEW customer_list AS
+SELECT 
+  cu.customer_id AS ID,
+  CONCAT(cu.first_name, ' ', cu.last_name) AS name,
+  a.address AS address,
+  a.postal_code AS `zip code`,
+  a.phone AS phone,
+  city.city AS city,
+  country.country AS country,
+  IF(cu.active, 'active', '') AS notes,
+  cu.store_id AS SID
+FROM customer AS cu
+JOIN address AS a ON cu.address_id = a.address_id
+JOIN city ON a.city_id = city.city_id
+JOIN country ON city.country_id = country.country_id;
 --
 -- View structure for view `film_list`
 --
@@ -548,7 +539,7 @@ CREATE FUNCTION get_customer_balance(p_customer_id INT, p_effective_date DATETIM
     READS SQL DATA
 BEGIN
 
-       #OK, WE NEED TO CALCULATE THE CURRENT BALANCE GIVEN A CUSTOMER_ID AND A DATE
+       #   CALCULATE THE CURRENT BALANCE GIVEN A CUSTOMER_ID AND A DATE
        #THAT WE WANT THE BALANCE TO BE EFFECTIVE FOR. THE BALANCE IS:
        #   1) RENTAL FEES FOR ALL PREVIOUS RENTALS
        #   2) ONE DOLLAR FOR EVERY DAY THE PREVIOUS RENTALS ARE OVERDUE

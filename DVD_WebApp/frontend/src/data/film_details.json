@@ -1,0 +1,641 @@
+{
+"1": {
+"film": {
+    "film_id": 1,
+    "title": "The Lost Horizon",
+    "description": "A mysterious adventure in the hidden valleys of the Himalayas, where explorers stumble upon an ancient civilization untouched by time and greed.",
+    "rating": "PG",
+    "release_year": 2020,
+    "categories": "Adventure,Drama"
+},
+"cast": [
+    { "actor_id": 1, "name": "Tom Hardy" },
+    { "actor_id": 2, "name": "Emily Blunt" }
+],
+"availability": { "available": 3, "total": 5 },
+"inventory": [
+    { "inventory_id": 101, "available": true },
+    { "inventory_id": 102, "available": true },
+    { "inventory_id": 103, "available": false },
+    { "inventory_id": 104, "available": true },
+    { "inventory_id": 105, "available": false }
+]
+},
+"2": {
+"film": {
+    "film_id": 2,
+    "title": "City Lights",
+    "description": "A silent-era romantic comedy full of charm and laughter, where a kind-hearted tramp falls for a blind flower girl in bustling 1920s Los Angeles.",
+    "rating": "G",
+    "release_year": 2019,
+    "categories": "Comedy,Romance"
+},
+"cast": [
+    { "actor_id": 3, "name": "Charlie Chaplin" },
+    { "actor_id": 4, "name": "Virginia Cherrill" }
+],
+"availability": { "available": 5, "total": 5 },
+"inventory": [
+    { "inventory_id": 106, "available": true },
+    { "inventory_id": 107, "available": true },
+    { "inventory_id": 108, "available": true },
+    { "inventory_id": 109, "available": true },
+    { "inventory_id": 110, "available": true }
+]
+},
+"3": {
+"film": {
+    "film_id": 3,
+    "title": "Digital Dreams",
+    "description": "In a world controlled by artificial intelligence, a rogue hacker uncovers a conspiracy that could erase humanity’s freedom forever.",
+    "rating": "PG-13",
+    "release_year": 2021,
+    "categories": "Sci-Fi,Thriller"
+},
+"cast": [
+    { "actor_id": 5, "name": "Rami Malek" },
+    { "actor_id": 6, "name": "Felicity Jones" }
+],
+"availability": { "available": 2, "total": 4 },
+"inventory": [
+    { "inventory_id": 111, "available": true },
+    { "inventory_id": 112, "available": false },
+    { "inventory_id": 113, "available": true },
+    { "inventory_id": 114, "available": true }
+]
+},
+"4": {
+"film": {
+    "film_id": 4,
+    "title": "Ocean Deep",
+    "description": "A team of divers explores the uncharted depths of the Pacific trench, revealing a hidden world of strange creatures and buried secrets.",
+    "rating": "R",
+    "release_year": 2018,
+    "categories": "Documentary,Adventure"
+},
+"cast": [
+    { "actor_id": 7, "name": "Sigourney Weaver" },
+    { "actor_id": 8, "name": "Chris Hemsworth" }
+],
+"availability": { "available": 1, "total": 3 },
+"inventory": [
+    { "inventory_id": 115, "available": false },
+    { "inventory_id": 116, "available": true },
+    { "inventory_id": 117, "available": false }
+]
+},
+"5": {
+"film": {
+    "film_id": 5,
+    "title": "Echoes of Time",
+    "description": "A historian discovers a clock that allows him to see fragments of the past, leading to a shocking revelation about his own family’s history.",
+    "rating": "PG-13",
+    "release_year": 2022,
+    "categories": "Mystery,Drama"
+},
+"cast": [
+    { "actor_id": 9, "name": "Benedict Cumberbatch" },
+    { "actor_id": 10, "name": "Rachel Weisz" }
+],
+"availability": { "available": 4, "total": 5 },
+"inventory": [
+    { "inventory_id": 118, "available": true },
+    { "inventory_id": 119, "available": true },
+    { "inventory_id": 120, "available": false },
+    { "inventory_id": 121, "available": true },
+    { "inventory_id": 122, "available": true }
+]
+},
+"6": {
+"film": {
+    "film_id": 6,
+    "title": "Iron Skies",
+    "description": "A gritty tale of fighter pilots in a world war set on a distant planet, where loyalty and courage are the only weapons left.",
+    "rating": "R",
+    "release_year": 2020,
+    "categories": "Action,Sci-Fi"
+},
+"cast": [
+    { "actor_id": 11, "name": "Chris Evans" },
+    { "actor_id": 12, "name": "Scarlett Johansson" }
+],
+"availability": { "available": 2, "total": 4 },
+"inventory": [
+    { "inventory_id": 123, "available": true },
+    { "inventory_id": 124, "available": false },
+    { "inventory_id": 125, "available": true },
+    { "inventory_id": 126, "available": true }
+]
+},
+"7": {
+"film": {
+    "film_id": 7,
+    "title": "Whispers in the Wind",
+    "description": "In a quiet mountain village, a young girl begins hearing whispers that lead her to uncover a long-lost legend of the valley’s protector spirit.",
+    "rating": "PG",
+    "release_year": 2017,
+    "categories": "Fantasy,Drama"
+},
+"cast": [
+    { "actor_id": 13, "name": "Dafne Keen" },
+    { "actor_id": 14, "name": "Tom Holland" }
+],
+"availability": { "available": 3, "total": 5 },
+"inventory": [
+    { "inventory_id": 127, "available": true },
+    { "inventory_id": 128, "available": false },
+    { "inventory_id": 129, "available": true },
+    { "inventory_id": 130, "available": true },
+    { "inventory_id": 131, "available": true }
+]
+},
+"8": {
+"film": {
+    "film_id": 8,
+    "title": "Neon Skyline",
+    "description": "A detective in a cyberpunk city battles corrupt corporations and his own fading humanity while chasing a killer who never leaves a trace.",
+    "rating": "R",
+    "release_year": 2021,
+    "categories": "Thriller,Sci-Fi"
+},
+"cast": [
+    { "actor_id": 15, "name": "Keanu Reeves" },
+    { "actor_id": 16, "name": "Rihanna" }
+],
+"availability": { "available": 1, "total": 3 },
+"inventory": [
+    { "inventory_id": 132, "available": true },
+    { "inventory_id": 133, "available": false },
+    { "inventory_id": 134, "available": false }
+]
+},
+"9": {
+"film": {
+    "film_id": 9,
+    "title": "Canvas of Life",
+    "description": "A struggling artist in Paris paints portraits that seem to come alive, blurring the line between creation and reality.",
+    "rating": "PG",
+    "release_year": 2019,
+    "categories": "Romance,Fantasy"
+},
+"cast": [
+    { "actor_id": 17, "name": "Emma Stone" },
+    { "actor_id": 18, "name": "Timothée Chalamet" }
+],
+"availability": { "available": 4, "total": 5 },
+"inventory": [
+    { "inventory_id": 135, "available": true },
+    { "inventory_id": 136, "available": true },
+    { "inventory_id": 137, "available": true },
+    { "inventory_id": 138, "available": true },
+    { "inventory_id": 139, "available": false }
+]
+},
+"10": {
+"film": {
+    "film_id": 10,
+    "title": "Solar Rift",
+    "description": "Astronauts aboard a solar observatory must prevent a massive coronal eruption from destroying Earth — while dealing with sabotage from within.",
+    "rating": "PG-13",
+    "release_year": 2022,
+    "categories": "Sci-Fi,Action"
+},
+"cast": [
+    { "actor_id": 19, "name": "Ryan Reynolds" },
+    { "actor_id": 20, "name": "Zendaya" }
+],
+"availability": { "available": 2, "total": 4 },
+"inventory": [
+    { "inventory_id": 140, "available": true },
+    { "inventory_id": 141, "available": false },
+    { "inventory_id": 142, "available": true },
+    { "inventory_id": 143, "available": true }
+]
+},
+"11": {
+"film": {
+    "film_id": 11,
+    "title": "The Forgotten Garden",
+    "description": "An elderly botanist discovers a hidden garden from her childhood and relives lost memories of friendship, love, and betrayal.",
+    "rating": "PG",
+    "release_year": 2016,
+    "categories": "Drama,Romance"
+},
+"cast": [
+    { "actor_id": 21, "name": "Helen Mirren" },
+    { "actor_id": 22, "name": "Liam Hemsworth" }
+],
+"availability": { "available": 3, "total": 5 },
+"inventory": [
+    { "inventory_id": 144, "available": true },
+    { "inventory_id": 145, "available": true },
+    { "inventory_id": 146, "available": false },
+    { "inventory_id": 147, "available": true },
+    { "inventory_id": 148, "available": true }
+]
+},
+"12": {
+"film": {
+    "film_id": 12,
+    "title": "The Final Stage",
+    "description": "A washed-up actor gets one last chance to perform in a Broadway play — but the lines between performance and reality begin to blur.",
+    "rating": "PG-13",
+    "release_year": 2020,
+    "categories": "Drama,Thriller"
+},
+"cast": [
+    { "actor_id": 23, "name": "Matthew McConaughey" },
+    { "actor_id": 24, "name": "Anne Hathaway" }
+],
+"availability": { "available": 2, "total": 4 },
+"inventory": [
+    { "inventory_id": 149, "available": true },
+    { "inventory_id": 150, "available": false },
+    { "inventory_id": 151, "available": true },
+    { "inventory_id": 152, "available": true }
+]
+},
+    "13": {
+    "film": {
+        "film_id": 13,
+        "title": "Quantum Divide",
+        "description": "Two scientists on opposite sides of a fractured multiverse must work together to stop a dimensional collapse threatening all existence.",
+        "rating": "PG-13",
+        "release_year": 2022,
+        "categories": "Sci-Fi,Adventure"
+    },
+    "cast": [
+        { "actor_id": 25, "name": "Chris Pratt" },
+        { "actor_id": 26, "name": "Natalie Portman" }
+    ],
+    "availability": { "available": 3, "total": 5 },
+    "inventory": [
+        { "inventory_id": 153, "available": true },
+        { "inventory_id": 154, "available": true },
+        { "inventory_id": 155, "available": false },
+        { "inventory_id": 156, "available": true },
+        { "inventory_id": 157, "available": true }
+    ]
+    },
+    "14": {
+    "film": {
+        "film_id": 14,
+        "title": "Desert Mirage",
+        "description": "A lost traveler in the Sahara follows an illusion that may be real, leading him to confront his deepest fears and forgotten past.",
+        "rating": "PG",
+        "release_year": 2018,
+        "categories": "Adventure,Mystery"
+    },
+    "cast": [
+        { "actor_id": 27, "name": "Jake Gyllenhaal" },
+        { "actor_id": 28, "name": "Jessica Chastain" }
+    ],
+    "availability": { "available": 4, "total": 5 },
+    "inventory": [
+        { "inventory_id": 158, "available": true },
+        { "inventory_id": 159, "available": true },
+        { "inventory_id": 160, "available": true },
+        { "inventory_id": 161, "available": true },
+        { "inventory_id": 162, "available": false }
+    ]
+    },
+    "15": {
+    "film": {
+        "film_id": 15,
+        "title": "Crimson Dusk",
+        "description": "A vampire hunter forms an uneasy alliance with an ancient vampire queen to prevent an apocalypse of the undead.",
+        "rating": "R",
+        "release_year": 2020,
+        "categories": "Fantasy,Horror"
+    },
+    "cast": [
+        { "actor_id": 29, "name": "Michael Fassbender" },
+        { "actor_id": 30, "name": "Eva Green" }
+    ],
+    "availability": { "available": 2, "total": 4 },
+    "inventory": [
+        { "inventory_id": 163, "available": true },
+        { "inventory_id": 164, "available": false },
+        { "inventory_id": 165, "available": true },
+        { "inventory_id": 166, "available": true }
+    ]
+    },
+    "16": {
+    "film": {
+        "film_id": 16,
+        "title": "The Paper Boat",
+        "description": "A touching story of a child who sends paper boats down the river, each carrying a wish that mysteriously comes true for someone downstream.",
+        "rating": "G",
+        "release_year": 2019,
+        "categories": "Family,Fantasy"
+    },
+    "cast": [
+        { "actor_id": 31, "name": "Jacob Tremblay" },
+        { "actor_id": 32, "name": "Mackenzie Foy" }
+    ],
+    "availability": { "available": 5, "total": 5 },
+    "inventory": [
+        { "inventory_id": 167, "available": true },
+        { "inventory_id": 168, "available": true },
+        { "inventory_id": 169, "available": true },
+        { "inventory_id": 170, "available": true },
+        { "inventory_id": 171, "available": true }
+    ]
+    },
+    "17": {
+    "film": {
+        "film_id": 17,
+        "title": "Silent Requiem",
+        "description": "A pianist loses her hearing but discovers a new way to feel music through vibrations, redefining art and human connection.",
+        "rating": "PG",
+        "release_year": 2021,
+        "categories": "Drama,Music"
+    },
+    "cast": [
+        { "actor_id": 33, "name": "Alicia Vikander" },
+        { "actor_id": 34, "name": "John Boyega" }
+    ],
+    "availability": { "available": 3, "total": 4 },
+    "inventory": [
+        { "inventory_id": 172, "available": true },
+        { "inventory_id": 173, "available": true },
+        { "inventory_id": 174, "available": true },
+        { "inventory_id": 175, "available": false }
+    ]
+    },
+    "18": {
+    "film": {
+        "film_id": 18,
+        "title": "Frost Line",
+        "description": "A team of scientists trapped in the Arctic must survive not only the freezing cold but a mysterious presence lurking beneath the ice.",
+        "rating": "R",
+        "release_year": 2018,
+        "categories": "Thriller,Horror"
+    },
+    "cast": [
+        { "actor_id": 35, "name": "Emily Blunt" },
+        { "actor_id": 36, "name": "Chris Pine" }
+    ],
+    "availability": { "available": 2, "total": 3 },
+    "inventory": [
+        { "inventory_id": 176, "available": true },
+        { "inventory_id": 177, "available": false },
+        { "inventory_id": 178, "available": true }
+    ]
+    },
+    "19": {
+    "film": {
+        "film_id": 19,
+        "title": "Urban Symphony",
+        "description": "Through street art, dance, and music, young artists in New York reclaim their neighborhood from corporate gentrification.",
+        "rating": "PG-13",
+        "release_year": 2020,
+        "categories": "Drama,Music"
+    },
+    "cast": [
+        { "actor_id": 37, "name": "Zendaya" },
+        { "actor_id": 38, "name": "Caleb McLaughlin" }
+    ],
+    "availability": { "available": 4, "total": 5 },
+    "inventory": [
+        { "inventory_id": 179, "available": true },
+        { "inventory_id": 180, "available": true },
+        { "inventory_id": 181, "available": true },
+        { "inventory_id": 182, "available": true },
+        { "inventory_id": 183, "available": false }
+    ]
+    },
+    "20": {
+    "film": {
+        "film_id": 20,
+        "title": "Wings of Tomorrow",
+        "description": "In a post-war world, a young pilot dreams of building an aircraft capable of reaching the stars, defying the odds and government bans.",
+        "rating": "PG",
+        "release_year": 2021,
+        "categories": "Adventure,Sci-Fi"
+    },
+    "cast": [
+        { "actor_id": 39, "name": "Dylan Minnette" },
+        { "actor_id": 40, "name": "Saoirse Ronan" }
+    ],
+    "availability": { "available": 3, "total": 4 },
+    "inventory": [
+        { "inventory_id": 184, "available": true },
+        { "inventory_id": 185, "available": true },
+        { "inventory_id": 186, "available": false },
+        { "inventory_id": 187, "available": true }
+    ]
+    },
+    "21": {
+    "film": {
+        "film_id": 21,
+        "title": "Shadow Market",
+        "description": "An undercover agent infiltrates a black market where information is more valuable than gold — and identities are bought and sold.",
+        "rating": "R",
+        "release_year": 2019,
+        "categories": "Crime,Thriller"
+    },
+    "cast": [
+        { "actor_id": 41, "name": "Jake Gyllenhaal" },
+        { "actor_id": 42, "name": "Jessica Chastain" }
+    ],
+    "availability": { "available": 2, "total": 4 },
+    "inventory": [
+        { "inventory_id": 188, "available": true },
+        { "inventory_id": 189, "available": false },
+        { "inventory_id": 190, "available": true },
+        { "inventory_id": 191, "available": true }
+    ]
+    },
+    "22": {
+    "film": {
+        "film_id": 22,
+        "title": "Beyond the Veil",
+        "description": "A paranormal researcher’s experiment to contact the afterlife opens a portal that refuses to close, haunting everyone involved.",
+        "rating": "R",
+        "release_year": 2020,
+        "categories": "Horror,Mystery"
+    },
+    "cast": [
+        { "actor_id": 43, "name": "Evan Peters" },
+        { "actor_id": 44, "name": "Taissa Farmiga" }
+    ],
+    "availability": { "available": 1, "total": 3 },
+    "inventory": [
+        { "inventory_id": 192, "available": true },
+        { "inventory_id": 193, "available": false },
+        { "inventory_id": 194, "available": false }
+    ]
+    },
+    "23": {
+    "film": {
+        "film_id": 23,
+        "title": "Timeless Café",
+        "description": "A small café in a quiet town turns out to be a meeting place for people from different eras — bound by a single love story across time.",
+        "rating": "PG",
+        "release_year": 2017,
+        "categories": "Romance,Fantasy"
+    },
+    "cast": [
+        { "actor_id": 45, "name": "Lily James" },
+        { "actor_id": 46, "name": "Richard Madden" }
+    ],
+    "availability": { "available": 4, "total": 5 },
+    "inventory": [
+        { "inventory_id": 195, "available": true },
+        { "inventory_id": 196, "available": true },
+        { "inventory_id": 197, "available": true },
+        { "inventory_id": 198, "available": true },
+        { "inventory_id": 199, "available": true }
+    ]
+    },
+    "24": {
+    "film": {
+        "film_id": 24,
+        "title": "Neptune Rising",
+        "description": "A marine biologist discovers signs of intelligent life beneath Neptune’s icy surface, sparking a race against time and politics.",
+        "rating": "PG-13",
+        "release_year": 2022,
+        "categories": "Sci-Fi,Adventure"
+    },
+    "cast": [
+        { "actor_id": 47, "name": "Chris Hemsworth" },
+        { "actor_id": 48, "name": "Brie Larson" }
+    ],
+    "availability": { "available": 3, "total": 4 },
+    "inventory": [
+        { "inventory_id": 200, "available": true },
+        { "inventory_id": 201, "available": true },
+        { "inventory_id": 202, "available": false },
+        { "inventory_id": 203, "available": true }
+    ]
+    },
+    "25": {
+    "film": {
+        "film_id": 25,
+        "title": "The Glass Labyrinth",
+        "description": "A detective trapped in a high-tech maze must solve riddles and escape before the shifting labyrinth claims him forever.",
+        "rating": "PG-13",
+        "release_year": 2021,
+        "categories": "Thriller,Mystery"
+    },
+    "cast": [
+        { "actor_id": 49, "name": "Tom Hiddleston" },
+        { "actor_id": 50, "name": "Elizabeth Olsen" }
+    ],
+    "availability": { "available": 2, "total": 4 },
+    "inventory": [
+        { "inventory_id": 204, "available": true },
+        { "inventory_id": 205, "available": false },
+        { "inventory_id": 206, "available": true },
+        { "inventory_id": 207, "available": true }
+    ]
+    },
+    "26": {
+    "film": {
+        "film_id": 26,
+        "title": "Aurora Skies",
+        "description": "A team of explorers witnesses a strange aurora that grants visions of their future, forcing them to confront their past mistakes.",
+        "rating": "PG",
+        "release_year": 2019,
+        "categories": "Adventure,Fantasy"
+    },
+    "cast": [
+        { "actor_id": 51, "name": "Tom Holland" },
+        { "actor_id": 52, "name": "Sophie Turner" }
+    ],
+    "availability": { "available": 3, "total": 5 },
+    "inventory": [
+        { "inventory_id": 208, "available": true },
+        { "inventory_id": 209, "available": true },
+        { "inventory_id": 210, "available": true },
+        { "inventory_id": 211, "available": false },
+        { "inventory_id": 212, "available": true }
+    ]
+    },
+    "27": {
+    "film": {
+        "film_id": 27,
+        "title": "Crimson Horizon",
+        "description": "A war correspondent in a distant land risks everything to uncover a political conspiracy that could change the fate of an entire nation.",
+        "rating": "R",
+        "release_year": 2020,
+        "categories": "Action,Drama"
+    },
+    "cast": [
+        { "actor_id": 53, "name": "Brad Pitt" },
+        { "actor_id": 54, "name": "Angelina Jolie" }
+    ],
+    "availability": { "available": 2, "total": 4 },
+    "inventory": [
+        { "inventory_id": 213, "available": true },
+        { "inventory_id": 214, "available": false },
+        { "inventory_id": 215, "available": true },
+        { "inventory_id": 216, "available": true }
+    ]
+    },
+    "28": {
+    "film": {
+        "film_id": 28,
+        "title": "Celestial Journey",
+        "description": "Astronauts embark on a mission beyond the solar system and discover a mysterious signal that may hold the key to life itself.",
+        "rating": "PG-13",
+        "release_year": 2022,
+        "categories": "Sci-Fi,Adventure"
+    },
+    "cast": [
+        { "actor_id": 55, "name": "Tom Cruise" },
+        { "actor_id": 56, "name": "Emily Blunt" }
+    ],
+    "availability": { "available": 3, "total": 4 },
+    "inventory": [
+        { "inventory_id": 217, "available": true },
+        { "inventory_id": 218, "available": true },
+        { "inventory_id": 219, "available": false },
+        { "inventory_id": 220, "available": true }
+    ]
+    },
+    "29": {
+    "film": {
+        "film_id": 29,
+        "title": "Mirage of Memories",
+        "description": "A neuroscientist experiments with memory transfer, but unintended consequences blur reality and fantasy, endangering everyone involved.",
+        "rating": "PG-13",
+        "release_year": 2021,
+        "categories": "Sci-Fi,Drama"
+    },
+    "cast": [
+        { "actor_id": 57, "name": "Joaquin Phoenix" },
+        { "actor_id": 58, "name": "Scarlett Johansson" }
+    ],
+    "availability": { "available": 2, "total": 4 },
+    "inventory": [
+        { "inventory_id": 221, "available": true },
+        { "inventory_id": 222, "available": false },
+        { "inventory_id": 223, "available": true },
+        { "inventory_id": 224, "available": true }
+    ]
+    },
+    "30": {
+    "film": {
+        "film_id": 30,
+        "title": "Echo Chamber",
+        "description": "A journalist investigates a viral social media phenomenon that manipulates truth and opinion, uncovering a sinister network of control.",
+        "rating": "PG-13",
+        "release_year": 2020,
+        "categories": "Thriller,Drama"
+    },
+    "cast": [
+        { "actor_id": 59, "name": "Robert Pattinson" },
+        { "actor_id": 60, "name": "Emma Watson" }
+    ],
+    "availability": { "available": 3, "total": 5 },
+    "inventory": [
+        { "inventory_id": 225, "available": true },
+        { "inventory_id": 226, "available": true },
+        { "inventory_id": 227, "available": false },
+        { "inventory_id": 228, "available": true },
+        { "inventory_id": 229, "available": true }
+    ]
+    }
+}

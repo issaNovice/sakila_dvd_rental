@@ -1,0 +1,216 @@
+[
+  {
+    "film_id": 1,
+    "title": "The Lost Horizon",
+    "description": "A mysterious adventure in the hidden valleys of the Himalayas, where explorers stumble upon an ancient civilization untouched by time and greed.",
+    "rating": "PG",
+    "categories": "Adventure,Drama",
+    "wallpaper": "1760307327384_sos.jpg"
+  },
+  {
+    "film_id": 2,
+    "title": "City Lights",
+    "description": "A silent-era romantic comedy full of charm and laughter, where a kind-hearted tramp falls for a blind flower girl in bustling 1920s Los Angeles.",
+    "rating": "G",
+    "categories": "Comedy,Romance",
+    "wallpaper": "king_kong.jpg"
+  },
+  {
+    "film_id": 3,
+    "title": "Digital Dreams",
+    "description": "In a world controlled by artificial intelligence, a rogue hacker uncovers a conspiracy that could erase humanity’s freedom forever.",
+    "rating": "PG-13",
+    "categories": "Sci-Fi,Thriller",
+    "wallpaper": "SOS.jpg"
+  },
+  {
+    "film_id": 4,
+    "title": "Ocean Deep",
+    "description": "A team of divers explores the uncharted depths of the Pacific trench, revealing a hidden world of strange creatures and buried secrets.",
+    "rating": "R",
+    "categories": "Documentary,Adventure",
+    "wallpaper": "city_lights.webp"
+  },
+  {
+    "film_id": 5,
+    "title": "Echoes of Time",
+    "description": "A historian discovers a clock that allows him to see fragments of the past, leading to a shocking revelation about his own family’s history.",
+    "rating": "PG-13",
+    "categories": "Mystery,Drama"
+  },
+  {
+    "film_id": 6,
+    "title": "Iron Skies",
+    "description": "A gritty tale of fighter pilots in a world war set on a distant planet, where loyalty and courage are the only weapons left.",
+    "rating": "R",
+    "categories": "Action,Sci-Fi"
+  },
+  {
+    "film_id": 7,
+    "title": "Whispers in the Wind",
+    "description": "In a quiet mountain village, a young girl begins hearing whispers that lead her to uncover a long-lost legend of the valley’s protector spirit.",
+    "rating": "PG",
+    "categories": "Fantasy,Drama"
+  },
+  {
+    "film_id": 8,
+    "title": "Neon Skyline",
+    "description": "A detective in a cyberpunk city battles corrupt corporations and his own fading humanity while chasing a killer who never leaves a trace.",
+    "rating": "R",
+    "categories": "Thriller,Sci-Fi"
+  },
+  {
+    "film_id": 9,
+    "title": "Canvas of Life",
+    "description": "A struggling artist in Paris paints portraits that seem to come alive, blurring the line between creation and reality.",
+    "rating": "PG",
+    "categories": "Romance,Fantasy"
+  },
+  {
+    "film_id": 10,
+    "title": "Solar Rift",
+    "description": "Astronauts aboard a solar observatory must prevent a massive coronal eruption from destroying Earth — while dealing with sabotage from within.",
+    "rating": "PG-13",
+    "categories": "Sci-Fi,Action"
+  },
+  {
+    "film_id": 11,
+    "title": "The Forgotten Garden",
+    "description": "An elderly botanist discovers a hidden garden from her childhood and relives lost memories of friendship, love, and betrayal.",
+    "rating": "PG",
+    "categories": "Drama,Romance"
+  },
+  {
+    "film_id": 12,
+    "title": "The Final Stage",
+    "description": "A washed-up actor gets one last chance to perform in a Broadway play — but the lines between performance and reality begin to blur.",
+    "rating": "PG-13",
+    "categories": "Drama,Thriller"
+  },
+  {
+    "film_id": 13,
+    "title": "Quantum Divide",
+    "description": "Two scientists on opposite sides of a fractured multiverse must work together to stop a dimensional collapse threatening all existence.",
+    "rating": "PG-13",
+    "categories": "Sci-Fi,Adventure"
+  },
+  {
+    "film_id": 14,
+    "title": "Desert Mirage",
+    "description": "A lost traveler in the Sahara follows an illusion that may be real, leading him to confront his deepest fears and forgotten past.",
+    "rating": "PG",
+    "categories": "Adventure,Mystery"
+  },
+  {
+    "film_id": 15,
+    "title": "Crimson Dusk",
+    "description": "A vampire hunter forms an uneasy alliance with an ancient vampire queen to prevent an apocalypse of the undead.",
+    "rating": "R",
+    "categories": "Fantasy,Horror"
+  },
+  {
+    "film_id": 16,
+    "title": "The Paper Boat",
+    "description": "A touching story of a child who sends paper boats down the river, each carrying a wish that mysteriously comes true for someone downstream.",
+    "rating": "G",
+    "categories": "Family,Fantasy"
+  },
+  {
+    "film_id": 17,
+    "title": "Silent Requiem",
+    "description": "A pianist loses her hearing but discovers a new way to feel music through vibrations, redefining art and human connection.",
+    "rating": "PG",
+    "categories": "Drama,Music"
+  },
+  {
+    "film_id": 18,
+    "title": "Frost Line",
+    "description": "A team of scientists trapped in the Arctic must survive not only the freezing cold but a mysterious presence lurking beneath the ice.",
+    "rating": "R",
+    "categories": "Thriller,Horror"
+  },
+  {
+    "film_id": 19,
+    "title": "Urban Symphony",
+    "description": "Through street art, dance, and music, young artists in New York reclaim their neighborhood from corporate gentrification.",
+    "rating": "PG-13",
+    "categories": "Drama,Music"
+  },
+  {
+    "film_id": 20,
+    "title": "Wings of Tomorrow",
+    "description": "In a post-war world, a young pilot dreams of building an aircraft capable of reaching the stars, defying the odds and government bans.",
+    "rating": "PG",
+    "categories": "Adventure,Sci-Fi"
+  },
+  {
+    "film_id": 21,
+    "title": "Shadow Market",
+    "description": "An undercover agent infiltrates a black market where information is more valuable than gold — and identities are bought and sold.",
+    "rating": "R",
+    "categories": "Crime,Thriller"
+  },
+  {
+    "film_id": 22,
+    "title": "Beyond the Veil",
+    "description": "A paranormal researcher’s experiment to contact the afterlife opens a portal that refuses to close, haunting everyone involved.",
+    "rating": "R",
+    "categories": "Horror,Mystery"
+  },
+  {
+    "film_id": 23,
+    "title": "Timeless Café",
+    "description": "A small café in a quiet town turns out to be a meeting place for people from different eras — bound by a single love story across time.",
+    "rating": "PG",
+    "categories": "Romance,Fantasy"
+  },
+  {
+    "film_id": 24,
+    "title": "Neptune Rising",
+    "description": "A marine biologist discovers signs of intelligent life beneath Neptune’s icy surface, sparking a race against time and politics.",
+    "rating": "PG-13",
+    "categories": "Sci-Fi,Adventure"
+  },
+  {
+    "film_id": 25,
+    "title": "The Watchmaker",
+    "description": "A reclusive clockmaker builds timepieces that can alter reality, attracting attention from forces both human and supernatural.",
+    "rating": "PG-13",
+    "categories": "Fantasy,Thriller"
+  },
+  {
+    "film_id": 26,
+    "title": "The Green Sonata",
+    "description": "A young composer inherits a mysterious sheet of music that seems to change each time it’s played, revealing its dark history.",
+    "rating": "PG",
+    "categories": "Drama,Mystery"
+  },
+  {
+    "film_id": 27,
+    "title": "Fragments of Us",
+    "description": "After a devastating accident, five strangers realize they share pieces of each other’s memories — and must uncover why.",
+    "rating": "PG-13",
+    "categories": "Mystery,Drama"
+  },
+  {
+    "film_id": 28,
+    "title": "The Iron Orchard",
+    "description": "Set in the Texas oil boom of the 1930s, a poor driller rises to power but faces the moral cost of his ambition.",
+    "rating": "R",
+    "categories": "Drama,Historical"
+  },
+  {
+    "film_id": 29,
+    "title": "Orbit’s End",
+    "description": "A lone astronaut on a decaying space station sends a final message to Earth, uncovering a truth that could change humanity’s future.",
+    "rating": "PG-13",
+    "categories": "Sci-Fi,Drama"
+  },
+  {
+    "film_id": 30,
+    "title": "The Lantern Keeper",
+    "description": "In a fog-shrouded coastal town, a lighthouse keeper guards a secret flame said to protect the world from ancient sea spirits.",
+    "rating": "PG",
+    "categories": "Fantasy,Adventure"
+  }
+]

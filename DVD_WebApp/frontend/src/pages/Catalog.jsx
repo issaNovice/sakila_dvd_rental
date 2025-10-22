@@ -1,24 +1,24 @@
+// frontend/src/pages/Catalog.jsx
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
-import Skeleton from '../components/Skeleton.jsx'
+import Logo from '../assets/images/Sakila.svg'
 
-export default function Catalog() {
+export default function Catalog({ searchParams }) {
   const [films, setFilms] = useState([])
-  const [q, setQ] = useState('')
-  const [rating, setRating] = useState('')
-  const [categoryId, setCategoryId] = useState('')
-  const [pagination, setPagination] = useState({ total: 0, limit: 20, offset: 0 })
+  const [pagination, setPagination] = useState({ total: 0, limit: 16, offset: 0 })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const BASE_IMAGE_URL = import.meta.env.VITE_BASE_IMAGE_URL
+
   const params = useMemo(() => ({
-    q: q || undefined,
-    rating: rating || undefined,
-    category_id: categoryId || undefined,
+    q: searchParams.q || undefined,
+    rating: searchParams.rating || undefined,
+    category_id: searchParams.categoryId || undefined,
     limit: pagination.limit,
     offset: pagination.offset,
-  }), [q, rating, categoryId, pagination.limit, pagination.offset])
+  }), [searchParams.q, searchParams.rating, searchParams.categoryId, pagination.limit, pagination.offset])
 
   useEffect(() => {
     let cancelled = false
@@ -29,7 +29,7 @@ export default function Catalog() {
         const res = await axios.get('/api/films', { params })
         if (!cancelled) {
           setFilms(res.data.data || [])
-          setPagination((p) => ({ ...p, ...res.data.pagination }))
+          setPagination(p => ({ ...p, ...res.data.pagination }))
         }
       } catch (err) {
         if (!cancelled) setError(err?.response?.data?.error || 'Failed to load')
@@ -38,71 +38,109 @@ export default function Catalog() {
       }
     }
     fetchFilms()
+
+    // scroll to top when page changes
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+
     return () => { cancelled = true }
   }, [params])
 
   function go(delta) {
     const next = Math.max(0, pagination.offset + delta)
-    setPagination((p) => ({ ...p, offset: next }))
+    setPagination(p => ({ ...p, offset: next }))
   }
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/40 dark:to-purple-900/40 border border-indigo-100 dark:border-indigo-900 p-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-indigo-900 dark:text-indigo-100">Explore the Catalog</h1>
-        <p className="text-sm text-indigo-700 dark:text-indigo-300 mt-1">Search and filter thousands of titles from the Sakila dataset.</p>
-      </div>
-      <div className="flex flex-wrap gap-3 items-center">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title or description" className="border rounded px-4 py-2.5 flex-1 min-w-48 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-700" />
-        <select value={rating} onChange={(e) => setRating(e.target.value)} className="border rounded px-4 py-2.5 shadow-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-700">
-          <option value="">All ratings</option>
-          {['G','PG','PG-13','R','NC-17'].map(r => <option key={r} value={r}>{r}</option>)}
-        </select>
-        <input value={categoryId} onChange={(e) => setCategoryId(e.target.value)} placeholder="Category ID" className="border rounded px-4 py-2.5 w-44 shadow-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-700" />
-      </div>
+    <div className="space-y-4">
 
+      {/* Header (only on first page) */}
+      {pagination.offset === 0 && (
+        <div className="bg-gradient-to-r p-6 flex flex-col justify-center items-center">
+          <img src={Logo} alt="SAKILA Logo" className="h-20" />
+          <h1 className="text-3xl font-semibold tracking-tight text-center mt-1">Explore the Catalog</h1>
+          <p className="text-m text-center mt-1">Browse thousands of titles from the Sakila dataset.</p>
+        </div>
+      )}
+
+      {/* Loading Skeleton */}
       {loading && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="border rounded p-4 bg-white shadow-sm">
-              <Skeleton className="h-5 w-2/3 mb-3" />
-              <Skeleton className="h-4 w-full mb-2" />
-              <Skeleton className="h-4 w-5/6 mb-2" />
-              <Skeleton className="h-3 w-1/2" />
-            </div>
-          ))}
+        <div className="px-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="bg-white shadow-sm h-64 w-full rounded-md animate-pulse" />
+            ))}
+          </div>
         </div>
       )}
-      {error && <div className="text-red-600">{error}</div>}
 
+      {error && <div className="text-red-600 px-12">{error}</div>}
+
+      {/* Film Cards */}
       {!loading && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {films.map(f => (
-            <Link key={f.film_id} to={`/film/${f.film_id}`} className="group border rounded-xl p-5 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
-              <div className="font-semibold text-lg group-hover:text-indigo-600 transition-colors flex items-center gap-2">
-                <span className="inline-block w-2 h-2 rounded-full bg-indigo-500 group-hover:scale-125 transition-transform" />
-                {f.title}
-              </div>
-              <div className="text-sm text-gray-600 dark:text-gray-300 line-clamp-3 mt-1">{f.description}</div>
-              <div className="text-xs mt-3 flex flex-wrap gap-2">
-                {(f.categories || '').split(',').filter(Boolean).map(cat => (
-                  <span key={cat} className="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-200 border border-indigo-100 dark:border-indigo-800">{cat}</span>
-                ))}
-              </div>
-            </Link>
-          ))}
+        <div className="px-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-4">
+
+            {films.map(f => {
+              // compute initial src: use poster if present else default
+              const initialSrc = f.poster ? `${BASE_IMAGE_URL}/${f.poster}` : `${BASE_IMAGE_URL}/default.jpg`;
+
+              return (
+                <Link
+                  key={f.film_id}
+                  to={`/film/${f.film_id}`}
+                  className="relative group bg-white dark:bg-slate-900 h-90 w-full flex items-center justify-center shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden rounded-md"
+                >
+                  {/* Poster image — covers the whole card */}
+                  <img
+                    src={initialSrc}
+                    alt={f.title}
+                    loading="lazy"
+                    // fallback to default on error (404, CORS fail, etc.)
+                    onError={(e) => {
+                      // prevent infinite loop if default.jpg also fails (compare first)
+                      const fallback = `${BASE_IMAGE_URL}/default.jpg`;
+                      if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
+                    }}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+
+                  {/* optional overlay (same as your original) */}
+                  <div className="absolute inset-0 bg-black/85 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center p-2">
+                    <div className="font-bold text-lg text-white mb-8 drop-shadow-md">{f.title}</div>
+                    <div className="text-xs text-indigo-100 flex flex-wrap gap-1 justify-center">
+                      {(f.categories || '').split(',').filter(Boolean).map(cat => (
+                        <span key={cat} className="px-2 py-0.5 rounded-full bg-indigo-700/40">{cat}</span>
+                      ))}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+
+          </div>
         </div>
       )}
 
-      <div className="flex items-center gap-3">
-        <button className="px-3 py-2 rounded bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border dark:border-slate-700 shadow-sm disabled:opacity-50" disabled={pagination.offset === 0} onClick={() => go(-pagination.limit)}>Prev</button>
-        <div className="text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border dark:border-slate-700 rounded px-3 py-2 shadow-sm">
+      {/* Pagination */}
+      <div className="flex items-center gap-3 justify-center px-12">
+        <button 
+          className="px-3 py-2 rounded bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm disabled:opacity-50"
+          disabled={pagination.offset === 0} 
+          onClick={() => go(-pagination.limit)}
+        >
+          Prev
+        </button>
+        <div className="text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded px-3 py-2 shadow-sm">
           {pagination.offset + 1} - {Math.min(pagination.offset + pagination.limit, pagination.total)} of {pagination.total}
         </div>
-        <button className="px-3 py-2 rounded bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border dark:border-slate-700 shadow-sm disabled:opacity-50" disabled={pagination.offset + pagination.limit >= pagination.total} onClick={() => go(pagination.limit)}>Next</button>
+        <button 
+          className="px-3 py-2 rounded bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm disabled:opacity-50"
+          disabled={pagination.offset + pagination.limit >= pagination.total} 
+          onClick={() => go(pagination.limit)}
+        >
+          Next
+        </button>
       </div>
     </div>
   )
 }
-
-

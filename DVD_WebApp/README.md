@@ -1,5 +1,6 @@
 DVD Rental Web App (Sakila)
 
+
 Prerequisites:
 - Node.js LTS
 - MySQL with Sakila schema installed

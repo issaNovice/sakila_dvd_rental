@@ -18,6 +18,8 @@ export default function FilmDetail() {
   const [rentOpen, setRentOpen] = useState(false)
   const [inventoryId, setInventoryId] = useState('')
 
+  const BASE_IMAGE_URL = import.meta.env.VITE_BASE_IMAGE_URL
+
   useEffect(() => {
     let cancelled = false
     async function fetchFilm() {
@@ -70,53 +72,120 @@ export default function FilmDetail() {
   if (!data) return null
 
   const { film, cast, availability } = data
+  const posterSrc = film.poster
+    ? `${BASE_IMAGE_URL}/${film.poster}`
+    : `${BASE_IMAGE_URL}/default.jpg`
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm">
-        <h1 className="text-3xl font-semibold tracking-tight">{film.title}</h1>
-        <div className="mt-2 text-gray-600 dark:text-gray-300">{film.description}</div>
-        <div className="mt-3 text-sm">
-          <span className="inline-block px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-200 border border-indigo-100 dark:border-indigo-800 mr-2">{film.rating}</span>
-          <span className="text-gray-700 dark:text-gray-200">Year: {film.release_year}</span>
+    <div className="space-y-10 px-4 md:px-8">
+      {/* Main Film Info Section */}
+      <div className="flex flex-col md:flex-row items-start md:pl-6">
+        {/* Poster */}
+        <div className="w-full md:w-1/4 md:-translate-x-12">
+          <img
+            src={posterSrc}
+            alt={film.title}
+            onError={(e) => {
+              const fallback = `${BASE_IMAGE_URL}/default.jpg`
+              if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback
+            }}
+            className="w-full rounded-xl object-cover shadow-sm"
+          />
         </div>
-        <div className="text-sm mt-3 flex flex-wrap gap-2">
-          {(film.categories || '').split(',').filter(Boolean).map(cat => (
-            <span key={cat} className="px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-200 border border-purple-100 dark:border-purple-800">{cat}</span>
-          ))}
+
+        {/* Details Section */}
+        <div className="flex-1 space-y-5 pt-4 md:pt-4">
+          <div>
+            <h1 className="text-4xl font-semibold tracking-tight">{film.title}</h1>
+            <div className="mt-2 text-gray-600 dark:text-gray-300 text-sm">
+              {film.rating && <span>{film.rating}</span>}
+              {film.release_year && <span> • {film.release_year}</span>}
+              {film.categories && <span> • {film.categories}</span>}
+            </div>
+          </div>
+
+          {/* Description */}
+          <div className="text-gray-700 dark:text-gray-200 leading-relaxed">
+            {film.description}
+          </div>
+
+          {/* Rental Section */}
+          <div className="space-y-3 mt-6">
+            <div className="font-medium">
+              Availability: <span>{availability.available}</span> / {availability.total} copies
+            </div>
+            <div className="flex flex-wrap gap-3 items-center">
+              <input
+                value={customerId}
+                onChange={(e) => setCustomerId(e.target.value)}
+                placeholder="Customer ID"
+                className="border rounded px-4 py-2 w-44"
+              />
+              <input
+                value={staffId}
+                onChange={(e) => setStaffId(e.target.value)}
+                placeholder="Staff ID"
+                className="border rounded px-4 py-2 w-36"
+              />
+              <button
+                disabled={renting || availability.available === 0}
+                onClick={() => setRentOpen(true)}
+                className="px-6 py-3 rounded-full bg-[#121212ff] hover:bg-[#1e1e1eff] text-white text-sm font-bold border-2 border-white transition-all disabled:opacity-50"
+              >
+                Rent Now
+              </button>
+            </div>
+            {rentError && <div className="text-red-600 text-sm">{rentError}</div>}
+            <Toast open={!!rentOk} message={rentOk} onClose={() => setRentOk('')} />
+          </div>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm">
-        <h2 className="font-semibold mb-2">Cast</h2>
-        <ul className="list-disc pl-5 text-gray-800 dark:text-gray-200">
+      {/* Cast Section */}
+      <div>
+        <h2 className="text-2xl font-semibold mb-3">Cast</h2>
+        <ul className="list-disc pl-6 text-gray-800 dark:text-gray-200 space-y-1">
           {cast.map(a => <li key={a.actor_id}>{a.name}</li>)}
         </ul>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm space-y-3">
-        <div className="font-medium">Availability: <span className="text-indigo-700">{availability.available}</span> / {availability.total} copies</div>
-        <div className="flex gap-3 items-center">
-          <input value={customerId} onChange={(e) => setCustomerId(e.target.value)} placeholder="Customer ID" className="border rounded px-3 py-2 w-44 shadow-sm" />
-          <input value={staffId} onChange={(e) => setStaffId(e.target.value)} placeholder="Staff ID" className="border rounded px-3 py-2 w-36 shadow-sm" />
-          <button disabled={renting || availability.available === 0} onClick={() => setRentOpen(true)} className="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white transition-colors disabled:opacity-50">Rent</button>
-        </div>
-        {rentError && <div className="text-red-600 text-sm">{rentError}</div>}
-        <Toast open={!!rentOk} message={rentOk} onClose={() => setRentOk('')} />
-      </div>
-
-      <Modal open={rentOpen} onClose={() => setRentOpen(false)} title="Select Copy to Rent" footer={(
-        <>
-          <button onClick={() => setRentOpen(false)} className="px-4 py-2 rounded border border-slate-300 dark:border-slate-700">Cancel</button>
-          <button disabled={renting} onClick={rentSelected} className="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white">Confirm</button>
-        </>
-      )}>
+      {/* Modal for selecting inventory */}
+      <Modal
+        open={rentOpen}
+        onClose={() => setRentOpen(false)}
+        title="Select Copy to Rent"
+        footer={(
+          <>
+            <button
+              onClick={() => setRentOpen(false)}
+              className="px-4 py-2 rounded"
+            >
+              Cancel
+            </button>
+            <button
+              disabled={renting}
+              onClick={rentSelected}
+              className="px-4 py-2 rounded bg-black hover:bg-gray-700 text-white"
+            >
+              Confirm
+            </button>
+          </>
+        )}
+      >
         <div className="space-y-3">
-          <div className="text-sm text-gray-600 dark:text-gray-300">Choose an available inventory item:</div>
-          <select value={inventoryId} onChange={(e) => setInventoryId(e.target.value)} className="border rounded px-3 py-2 w-full bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-700">
+          <div className="text-sm text-gray-600 dark:text-gray-300">
+            Choose an available inventory item:
+          </div>
+          <select
+            value={inventoryId}
+            onChange={(e) => setInventoryId(e.target.value)}
+            className="border rounded px-3 py-2 w-full"
+          >
             <option value="">Select inventory</option>
             {(data.inventory || []).filter(i => i.available).map(i => (
-              <option key={i.inventory_id} value={i.inventory_id}>Inventory #{i.inventory_id}</option>
+              <option key={i.inventory_id} value={i.inventory_id}>
+                Inventory #{i.inventory_id}
+              </option>
             ))}
           </select>
         </div>
@@ -124,5 +193,3 @@ export default function FilmDetail() {
     </div>
   )
 }
-
-
